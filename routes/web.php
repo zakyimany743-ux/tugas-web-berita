@@ -4,6 +4,9 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ArticleController;
+use App\Http\Controllers\TagController;
+use App\Http\Controllers\ProfileController;
+
 
 // Rute umum non-autentikasi
 Route::get('/', function () {
@@ -15,6 +18,7 @@ Route::get('/beranda', function () {
 Route::get('/tentang', function () {
     return view('user.tentang');
 });
+Route::get('/berita/{slug}', [ArticleController::class, 'publicShow'])->name('public.articles.show');
 
 // Autentikasi bawaan Laravel UI
 Auth::routes();
@@ -22,6 +26,9 @@ Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name
 
 // Rute Group untuk Admin (Hanya boleh diakses oleh user yang sudah Login)
 Route::middleware(['auth'])->group(function () {
+
+    Route::get('/admin/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::post('/admin/profile', [ProfileController::class, 'update'])->name('profile.update');
 
     // Halaman Utama Dashboard
     Route::get('/admin/dashboard', function () {
@@ -32,5 +39,7 @@ Route::middleware(['auth'])->group(function () {
     Route::resource('/admin/users', UserController::class);
     Route::resource('/admin/categories', CategoryController::class);
     Route::resource('/admin/articles', ArticleController::class);
+    Route::resource('/admin/tags', TagController::class);
+
 
 });
