@@ -1,45 +1,44 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ArticleController;
-use App\Http\Controllers\TagController;
-use App\Http\Controllers\ProfileController;
 
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+*/
 
 // Rute umum non-autentikasi
 Route::get('/', function () {
     return view('welcome');
 });
+
 Route::get('/beranda', function () {
     return view('user.beranda');
 });
+
 Route::get('/tentang', function () {
     return view('user.tentang');
 });
-Route::get('/berita/{slug}', [ArticleController::class, 'publicShow'])->name('public.articles.show');
 
-// Autentikasi bawaan Laravel UI
+// AUTENTIKASI (Ini yang membuat /login bisa diakses)
 Auth::routes();
+
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 
-// Rute Group untuk Admin (Hanya boleh diakses oleh user yang sudah Login)
+// Rute Group untuk Admin (Hanya untuk yang sudah login)
 Route::middleware(['auth'])->group(function () {
 
-    Route::get('/admin/profile', [ProfileController::class, 'edit'])->name('profile.edit');
-    Route::post('/admin/profile', [ProfileController::class, 'update'])->name('profile.update');
-
-    // Halaman Utama Dashboard
-    Route::get('/admin/dashboard', function () {
-        return view('admin.dashboard');
-    })->name('admin.dashboard');
+    // Halaman Utama Dashboard (Sudah pakai Controller Tugas Mandiri)
+    Route::get('/admin/dashboard', [DashboardController::class, 'index'])->name('admin.dashboard');
 
     // CRUD Pengguna, Kategori & Berita
     Route::resource('/admin/users', UserController::class);
     Route::resource('/admin/categories', CategoryController::class);
     Route::resource('/admin/articles', ArticleController::class);
-    Route::resource('/admin/tags', TagController::class);
-
 
 });
