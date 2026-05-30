@@ -5,6 +5,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ArticleController;
+use App\Http\Controllers\ProfileController;
 
 /*
 |--------------------------------------------------------------------------
@@ -35,6 +36,10 @@ Route::middleware(['auth'])->group(function () {
 
     // Halaman Utama Dashboard (Sudah pakai Controller Tugas Mandiri)
     Route::get('/admin/dashboard', [DashboardController::class, 'index'])->name('admin.dashboard');
+
+    // Profil pengguna
+    Route::get('/admin/profile/edit', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::put('/admin/profile', [ProfileController::class, 'update'])->name('profile.update');
 
     // CRUD Pengguna, Kategori & Berita
     Route::resource('/admin/users', UserController::class);
